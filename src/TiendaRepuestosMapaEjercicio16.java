@@ -2,6 +2,7 @@ import datas.Repuesto;
 
 import java.io.*;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map;
 import java.util.Scanner;
 
@@ -29,7 +30,11 @@ public class TiendaRepuestosMapaEjercicio16 {
                         opcion2();
                         break;
                     case 3:
-
+                        Iterator<Map.Entry<String, Repuesto>> iterator = mapa.entrySet().iterator();
+                        while(iterator.hasNext()) {
+                            Map.Entry<String, Repuesto> entry = iterator.next();
+                            System.out.print(entry.getValue());
+                        }
                         break;
                     case 4:
                         escribirDatosFichero();
@@ -38,7 +43,7 @@ public class TiendaRepuestosMapaEjercicio16 {
                         System.out.println(mapa);
                         break;
                     default:
-
+                        escribirDatosFichero();
                    }
         } while (opcion != 0);
     }
